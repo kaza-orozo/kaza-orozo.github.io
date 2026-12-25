@@ -32,7 +32,7 @@ button{cursor:pointer;border:0;background:none;padding:8px 13px}
 #stars svg{width:var(--s);height:var(--s);fill:none;stroke:#ffffffa8;stroke-width:1.5;stroke-linejoin:round}
 #stars .lit{fill:var(--gold);stroke:var(--gold);stroke-width:2.5}
 @media(prefers-reduced-motion:no-preference){#stars .new{animation:pop .7s ease-out}@keyframes pop{0%{scale:.2}55%{scale:1.7}100%{scale:1}}}
-main{padding-block:4px 48px}
+main{padding-block:6px 48px;margin-top:-2px;position:relative;z-index:1;background:var(--bg)}
 .act{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:22px}
 #today{width:min(100%,430px);min-height:68px;background:var(--ac);color:var(--on);font-size:31px;line-height:1.1;border-radius:34px 28px 36px 26px/30px 36px 28px 34px;box-shadow:0 5px 0 light-dark(#3b3069,#8f80c9)}
 #today:active{transform:translateY(3px);box-shadow:none}
