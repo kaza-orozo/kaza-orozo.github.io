@@ -186,7 +186,10 @@ function cleanN(z,ds){
   for(const k in z.h||{})if(ds(k)&&Array.isArray(z.h[k])){const v=six(z.h[k],999);if(v.some(Boolean))h[k]=v}
   return{o:six(z.o,99999),p:six(z.p,99999),h,g:Math.min(20,Math.max(1,Math.trunc(+z.g)||1))}}
 let S;try{S=clean(JSON.parse(localStorage.getItem(K)))}catch{}
-S=S||{lang:'ky',years:[],days:[],target:'',auto:true,pre:0,ob:false,nz:null};
+// language: asked once on each device before anything else; people who already use the app aren't asked
+let langOk=!!S,picked=false,onLang=null,dl='ky';try{const l=localStorage.getItem('qaza-lang');if(l=='ky'||l=='ru'){dl=l;langOk=true}}catch{}
+const setLang=l=>{S.lang=l;try{localStorage.setItem('qaza-lang',l)}catch{}};
+S=S||{lang:dl,years:[],days:[],target:'',auto:true,pre:0,ob:false,nz:null};
 const blank=()=>({lang:S.lang,years:[],days:[],target:'',auto:true,pre:0,ob:false,nz:null});
 let lit=-1,litN=-1,tab='f';try{if(localStorage.getItem('qaza-tab')=='n')tab='n'}catch{}
 let hist=[],note='',view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
@@ -263,7 +266,7 @@ $('nGoal').onclick=e=>{const g=+e.target.dataset.g;if(g)change(()=>S.nz.g=Math.m
 $('nMan').onsubmit=e=>{e.preventDefault();const n=+$('nN').value;$('nN').value='';change(()=>S.nz={o:Array(6).fill(n),p:Array(6).fill(0),h:{},g:1})};
 $('nOwed').onsubmit=e=>{e.preventDefault();const v=S.nz.o.map((_,i)=>Math.trunc(+$('ow'+i).value)||0);document.activeElement.blur();change(()=>S.nz.o=v)};
 $('nCalc').onclick=$('nRe').onclick=()=>{A={...newA(),k:'n',...seen};err='';draw();show();scrollTo(0,0)};
-for(const l of['ky','ru'])$(l).onclick=()=>{S.lang=l;save();draw();if(!$('on').hidden)show()};
+for(const l of['ky','ru'])$(l).onclick=()=>{setLang(l);save();draw();if(!$('on').hidden)show()};
 $('today').onclick=()=>{const s=iso(new Date());if(!S.days.includes(s))toggle(s)};
 $('undo').onclick=$('undoN').onclick=()=>{if(!hist.length)return;const l=S.lang;S=JSON.parse(hist.pop());S.lang=l;note='';save();draw()};
 $('cal').onclick=e=>{const s=e.target.dataset.s;if(s){toggle(s);$('cal').querySelector(`[data-s="${s}"]`)?.focus()}};
@@ -295,7 +298,8 @@ async function boot(){
       if(q.metadata.hasPendingWrites)return;
       const c=q.exists()?clean(q.data()):null;
       if(!c&&q.metadata.fromCache)return;
-      const first=!synced;synced=true;ready=true;own(U.uid);
+      const first=!synced;if(c&&first&&picked)c.lang=S.lang; // keep the language just chosen on this device
+      synced=true;ready=true;own(U.uid);
       if(c){if(!first&&q.data().nz===undefined&&S.nz){c.nz=S.nz}S=c; // a page still open on an older version doesn't know about prayers
 try{localStorage.setItem(K,JSON.stringify(S))}catch{}}else if(first)save();
       draw();if(first)show();
@@ -312,8 +316,8 @@ $('delY').onclick=async()=>{const u=U,keep=S;clearTimeout(tm);
 // ---------- first-run questions ----------
 let A=null,err='',seen={}; // seen: answers shared by both calculators, kept only while the page is open
 const need=()=>!S.ob&&!S.years.length;
-const place=()=>!ready?'wait':FB&&!U||!FB&&!pass&&need()?'login':A||need()?'ask':'app';
-function route(){const p=place(),q=p!='app';$('on').hidden=!q;$('app').hidden=q;$('hero').hidden=q;$('intro').hidden=!q;$('tabs').hidden=q;$('intro').textContent=A?.k=='n'?T[S.lang].nz.intro:T[S.lang].intro;if(q)document.querySelector('h1').textContent=A?.k=='n'?T[S.lang].zName:T[S.lang].name;$('acc').hidden=!U;$('mail').textContent=U?.email||''}
+const place=()=>!langOk?'lang':!ready?'wait':FB&&!U||!FB&&!pass&&need()?'login':A||need()?'ask':'app';
+function route(){const p=place(),q=p!='app';$('on').hidden=!q;$('app').hidden=q;$('hero').hidden=q;$('intro').hidden=!q;$('tabs').hidden=q;$('intro').textContent=A?.k=='n'?T[S.lang].nz.intro:T[S.lang].intro;document.querySelector('.lang').hidden=p=='lang';if(p=='lang')$('intro').innerHTML='<span lang="ky" style="display:block">Тилди тандаңыз</span><span lang="ru" style="display:block">Выберите язык</span>';if(q)document.querySelector('h1').textContent=A?.k=='n'?T[S.lang].zName:T[S.lang].name;$('acc').hidden=!U;$('mail').textContent=U?.email||''}
 const newA=()=>({i:0,sex:'',dob:'',obl:'',start:'',never:false,mis:[],per:'',paid:'',gap:'',wit:true,res:null});
 const at=n=>{const[y,m,d]=A.dob.split('-').map(Number);return new Date(y+n,m-1,d)};
 function rams(from){ // completed Ramadans that began on or after a date
@@ -332,6 +336,7 @@ const sum=()=>A.res.rows.reduce((a,v)=>a+v.n,0),owed=()=>Math.max(0,sum()-(+A.pa
 function show(){
   route();const t=A?.k=='n'?{...T[S.lang],...T[S.lang].nz}:T[S.lang],p=place(),h=x=>`<h2 tabindex="-1">${x}</h2>`,e=()=>`<p class="err" role="alert">${err}</p>`,on=$('on');
   if(p=='app'){on.innerHTML='';return}
+  if(p=='lang'){on.innerHTML='<div class="in2" role="group" aria-label="Тил / Язык"><button type="button" class="day6" style="width:100%" lang="ky" data-a="lang" data-v="ky">Кыргызча</button><button type="button" class="day6" style="width:100%" lang="ru" data-a="lang" data-v="ru">Русский</button></div>';return}
   if(p=='wait'){on.innerHTML=`<p style="text-align:center">${t.wait}</p>`;return}
   if(p=='login'){const up=mode=='up';
     on.innerHTML=`<form class="in2" data-f="login">${h(up?t.up:t.inn)}<button type="button" class="wide" data-a="goog">${t.goog}</button><p class="soft" style="text-align:center">${t.or}</p><label>Email<input id="em" type="email" autocomplete="email" required></label><label>${t.pass}<input id="pw" type="password" minlength="6" autocomplete="${up?'new':'current'}-password" required></label>${e()}<button class="pri">${up?t.up:t.inn}</button><button type="button" class="txt" data-a="mode">${up?t.have:t.nw}</button>${up?'':`<button type="button" class="txt" data-a="forgot">${t.forgot}</button>`}${FB?'':`<p class="soft" style="text-align:center">${t.prev0}</p><button type="button" class="wide" data-a="skip">${t.skip}</button>`}</form>`;return}
@@ -353,6 +358,7 @@ const move=n=>{err='';A.i+=n;show();$('on').querySelector('h2')?.focus({preventS
 const finish=()=>{A=null;err='';hist=[];S.ob=true;save();draw();show();scrollTo(0,0)};
 $('on').oninput=e=>{const k=e.target.dataset.k;if(k&&A){A[k]=e.target.value;if(k!='paid')A.res=null;else $('on').querySelectorAll('[data-a=paid]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===A.paid))}};
 $('on').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,v,d}=b.dataset,t=T[S.lang];
+  if(a=='lang'){setLang(v);langOk=picked=true;draw();show();scrollTo(0,0);onLang?.();return}
   if(a=='mode'){mode=mode=='up'?'in':'up';err='';show()}
   if(a=='skip'){pass=true;err='';show()}
   if(a=='goog'){if(!F){err=FB?t.e.net:t.prev0;show();return}try{await F.b.signInWithPopup(F.auth,new F.b.GoogleAuthProvider)}catch(x){err=code(x);show()}}
@@ -400,7 +406,7 @@ $('recalc').onclick=()=>{A=newA();err='';draw();show();scrollTo(0,0)};
   // shows 3 seconds after opening; once closed it stays away for 3 days, and never interrupts typing
   const auto=()=>{if(home()||!box.hidden||!(ios||droid||bip))return;if(document.activeElement?.matches('input,textarea')){setTimeout(auto,3000);return}open()};
   let last=0;try{last=+localStorage.getItem('qaza-home')||0}catch{}
-  if(FB&&Date.now()-last>3*864e5)setTimeout(auto,3000);
+  if(FB&&Date.now()-last>3*864e5){if(langOk)setTimeout(auto,3000);else onLang=()=>setTimeout(auto,3000)}
 }
 draw();show();if(FB)boot();
 }</script>
