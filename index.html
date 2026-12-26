@@ -34,6 +34,15 @@ h2:focus{outline:none}
 .lang button[aria-pressed=true]{opacity:1;font-weight:700;text-decoration:underline 3px var(--gold);text-underline-offset:6px}
 @media(max-width:480px){:lang(ru) h1{font-size:23px}.lang button{padding:8px 7px;font-size:14px}}
 .hero{text-align:center;margin-top:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;width:min(100%,340px);margin:16px auto 0;border:2px solid #ffffff59;border-radius:26px 22px 28px 20px;padding:3px}
+.tabs button{font-weight:700;border-radius:22px 18px 24px 17px}.tabs [aria-pressed=true]{background:#fff;color:#3b3069}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:2px dotted var(--line)}
+.pr b{font-size:18px;display:block;line-height:1.25}.pr .n{font:700 34px/1 Caveat,"Segoe Print","Bradley Hand",cursive;color:var(--ac);text-align:right}
+.pr .step{gap:6px}.pr .step .plus{background:var(--ac);color:var(--on);border-radius:50%;width:46px;height:46px}.pr button:disabled{opacity:.35;cursor:default}
+.day6{width:min(100%,430px);min-height:68px;background:var(--ac);color:var(--on);font:700 30px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive;border-radius:34px 28px 36px 26px/30px 36px 28px 34px;box-shadow:0 5px 0 light-dark(#3b3069,#8f80c9)}
+.day6:active{transform:translateY(3px);box-shadow:none}.day6:disabled{background:var(--card);color:var(--ink);box-shadow:none;border:2px solid var(--gold);cursor:default}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}.wk span{font-size:14px;color:var(--soft)}.wk b{display:grid;place-items:center;width:46px;height:46px;max-width:100%;margin:auto;font-weight:400;color:var(--soft)}
+.gl{display:flex;align-items:center;gap:8px}.gl b{font-size:22px;min-width:2ch;text-align:center}.gl button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);font-size:24px;padding:0;color:var(--ac)}
 .num{display:flex;justify-content:center;align-items:center;gap:20px}.num svg{width:84px;flex:none;transform:rotate(-12deg)}
 #left{font-size:132px;line-height:.95}
 #leftL{font-size:21px;font-weight:700}
@@ -64,7 +73,7 @@ input,textarea{width:100%;border:2px solid var(--line);background:transparent;co
 .cal span{font-size:14px;color:var(--soft);padding:4px 0}
 .cal button{padding:0;width:46px;height:46px;max-width:100%;margin:auto;border-radius:50%}
 .cal button:disabled{color:var(--soft);opacity:.65;cursor:default}
-.cal .on{color:#3a2a00;font-weight:800;font-size:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.8 14.8 8.8 21.4 9.6 16.5 14.1 17.9 20.7 12 17.3 6.1 20.7 7.5 14.1 2.6 9.6 9.2 8.8Z' fill='%23f8c14e' stroke='%23f8c14e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.cal .on,.wk .on{color:#3a2a00;font-weight:800;font-size:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.8 14.8 8.8 21.4 9.6 16.5 14.1 17.9 20.7 12 17.3 6.1 20.7 7.5 14.1 2.6 9.6 9.2 8.8Z' fill='%23f8c14e' stroke='%23f8c14e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
 .cal .now:not(.on){box-shadow:inset 0 0 0 2px var(--ac)}.cal .sp:not(.on){background:var(--line)}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.nav h2{margin:0}.nav button{font-size:26px;width:44px;padding:0;color:var(--ac)}
 .key{display:flex;gap:8px;align-items:flex-start;margin-top:8px}.key i{flex:none;width:15px;height:15px;border-radius:50%;background:var(--line);margin-top:4px}
@@ -111,18 +120,25 @@ form .pri{grid-column:auto}#add .pri{grid-column:1/-1}
 </svg>
 <div class="in">
 <div class="top"><h1 data-t="name"></h1><div class="lang"><button id="ky" lang="ky">Кыргызча</button><button id="ru" lang="ru">Русский</button></div></div>
+<div class="tabs" id="tabs" role="group"><button data-tb="f" data-t="tF"></button><button data-tb="n" data-t="tN"></button></div>
 <p id="intro" class="hero" hidden></p><div class="hero" id="hero"><div class="num"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 6C30 8 8 30 10 56 12 82 38 98 64 92 78 89 88 80 93 69 74 78 52 70 45 52 38 34 46 15 62 6Z" fill="#ffe2a0"/><path d="M93 69C88 80 78 89 64 92 38 98 12 82 10 56 14 74 34 88 58 84 73 82 84 77 93 69Z" fill="#f3bd6b"/></svg><div id="left"></div></div><div id="leftL"></div>
 <div id="stars" aria-hidden="true"></div><p id="done"></p></div>
 </div></header>
-<main class="band"><section id="on" hidden></section><div class="in" id="app"><div class="act"><button id="today"></button><button id="undo" data-t="undo"></button><p id="msg" role="status"></p></div>
+<main class="band"><section id="on" hidden></section><div class="in" id="app"><div class="act" data-tab="n"><button id="nDay" class="day6" data-t="zDay"></button><button id="undoN" class="txt" style="align-self:center" data-t="undo"></button><p id="nMsg" role="status"></p></div>
+<div class="act" data-tab="f"><button id="today"></button><button id="undo" data-t="undo"></button><p id="msg" role="status"></p></div>
 <div class="grid">
 <div class="col">
-<section><h2 data-t="years"></h2><p id="empty" class="soft" data-t="empty"></p><div id="ys"></div>
+<section id="nNew"><h2 data-t="zNew"></h2><p data-t="zNewP"></p><button id="nCalc" class="pri" style="width:100%;margin-top:14px" data-t="zCalc"></button><form id="nMan"><label style="grid-column:1/-1"><span data-t="zMan"></span><input id="nN" type="number" inputmode="numeric" min="1" max="36500" required></label><button class="sec" style="grid-column:1/-1" data-t="zSave"></button></form></section>
+<section id="nList"><h2 data-t="zList"></h2><p class="soft" data-t="zListP"></p><div id="prs"></div><p class="soft" style="margin-top:10px" data-t="zTimes"></p></section>
+<section data-tab="f"><h2 data-t="years"></h2><p id="empty" class="soft" data-t="empty"></p><div id="ys"></div>
 <form id="add"><label><span data-t="year"></span><input id="y" type="number" inputmode="numeric" min="1950" max="2100" required></label><label><span data-t="days"></span><input id="n" type="number" inputmode="numeric" min="1" max="30" required></label><button class="pri" data-t="add"></button></form><button id="recalc" class="wide" style="width:100%;margin-top:10px" data-t="recalc"></button></section>
-<section><h2 data-t="goal"></h2><label><span data-t="until"></span><input id="target" type="date"></label><div id="pace"></div><p id="paceN" class="soft"></p></section>
+<section data-tab="f"><h2 data-t="goal"></h2><label><span data-t="until"></span><input id="target" type="date"></label><div id="pace"></div><p id="paceN" class="soft"></p></section>
 </div>
 <div class="col">
-<section><div class="nav"><button id="prev">‹</button><h2 id="mon"></h2><button id="next">›</button></div><div class="cal" id="cal"></div><p class="soft" style="margin-top:10px" data-t="hint"></p><p class="soft key"><i></i><span data-t="special"></span></p></section>
+<section id="nGoal"><h2 data-t="goal"></h2><p data-t="zGoal"></p><div class="gl" style="margin-top:8px"><button data-g="-1" id="gM">−</button><b id="gN"></b><button data-g="1" id="gP">+</button><span id="gD" class="soft"></span></div><div id="gE" class="big" style="font-size:40px;margin:14px 0 4px"></div><p class="soft" data-t="zEst"></p></section>
+<section id="nWeek"><h2 data-t="zWeek"></h2><div class="wk" id="wk"></div></section>
+<section id="nEdit"><details><summary data-t="zEdit"></summary><p class="soft" data-t="zEditP"></p><form id="nOwed"></form><button id="nRe" class="wide" style="width:100%;margin-top:10px" data-t="recalc"></button></details></section>
+<section data-tab="f"><div class="nav"><button id="prev">‹</button><h2 id="mon"></h2><button id="next">›</button></div><div class="cal" id="cal"></div><p class="soft" style="margin-top:10px" data-t="hint"></p><p class="soft key"><i></i><span data-t="special"></span></p></section>
 <section><details><summary data-t="backup"></summary><p class="soft" data-t="backN"></p><label><span data-t="code"></span><textarea id="code" rows="3"></textarea></label><div class="row"><button id="copy" class="pri" data-t="copy"></button><button id="load" class="sec" data-t="load"></button></div><p id="bmsg" role="status" class="soft" style="margin-top:8px"></p></details></section>
 <button id="insB" class="wide" style="background:var(--card)" data-t="iB" hidden></button>
 <section id="acc" hidden><h2 data-t="acc"></h2><p id="mail" style="overflow-wrap:anywhere"></p><div class="row"><button id="out" class="sec" data-t="out"></button><button id="del" class="sec" data-t="del"></button></div><div id="sure" hidden><p style="margin-top:12px" data-t="sure"></p><div class="row"><button id="delY" class="pri" data-t="delY"></button><button id="delN" class="sec" data-t="delN"></button></div></div><p id="amsg" role="status" class="err" style="margin-top:8px"></p></section>
@@ -133,13 +149,15 @@ form .pri{grid-column:auto}#add .pri{grid-column:1/-1}
 // const FB={apiKey:"...",authDomain:"...",projectId:"...",appId:"..."};
 const FB={apiKey:"AIzaSyATu5YtDu4SnzF-MT4IGhLOg8BgWAJXgW8",authDomain:"kaza-orozo.firebaseapp.com",projectId:"kaza-orozo",storageBucket:"kaza-orozo.firebasestorage.app",messagingSenderId:"568721281855",appId:"1:568721281855:web:c8c04a22978f7e7771798a"};
 const T={
-ky:{iB:'Башкы экранга чыгаруу',iT:'Башкы экранга чыгарып алыңыз',iP:'Колдонмо телефонуңузда өзүнчө сүрөтчө болуп турат, бир басуу менен ачылат.',iX:'Жабуу',iL:'Кийинчерээк',iG:'Азыр орнотуу',iO:'Түшүндүм',
+ky:{tF:'Орозо',tN:'Намаз',zName:'Каза намаз',zP:['Багымдат','Бешим','Аср','Шам','Куптан','Витр'],zLeft:n=>'каза намаз калды',zNone:'Бардык каза намаздар окулду',zStart:'Канча намаз каза экенин эсептейли',zDone:(d,t)=>`${t} намаздын ${d} окулду`,zDay:'Бир күндүк каза окудум',zToday:n=>`Бүгүн окулган каза намаз: ${n}`,zF:n=>`${n} рекет фарз`,zW:'3 рекет важиб',zNew:'Каза намаз',zNewP:'Канча намаз каза болгонун бир нече суроо менен болжолдоп эсептеп беребиз.',zCalc:'Эсептөө',zMan:'Же канча күндүк намаз каза экенин өзүңүз жазыңыз',zSave:'Сактоо',zList:'Калган намаздар',zListP:'Окуган каза намаздын жанындагы + басыңыз. − бүгүнкү белгини алып салат.',zTimes:'Казаны каалаган убакта окуса болот, күн чыгып жатканда, чак түштө жана күн батып жатканда гана окулбайт. Сүннөттөрдүн казасы окулбайт.',zGoal:'Күнүнө канча күндүк каза окуйсуз?',zGd:n=>`күндүк (${n} намаз)`,zEnd:(m,y)=>`${y}-жыл, ${m.toLowerCase()}`,zEst:'Ушундай окусаңыз, болжол менен ошол убакта бүтөсүз.',zWeek:'Акыркы 7 күн',zEdit:'Санын өзгөртүү',zEditP:'Ар бир намаздан жалпы канчасы каза болгонун жазыңыз.',zMinus:'Белгини алып салуу',zPlus:'Каза окудум',zMinG:'Азайтуу',zMaxG:'Көбөйтүү',
+nz:{intro:'Канча намаз каза болду? Чогуу эсептейли',oblM:'Намаз сизге канча жаштан парз болду?',oblFh:'Намаз ошол убактан тартып парз болот. Так эсиңизде болбосо, болжолдуу жазыңыз.',st:g=>'Канча жаштан баштап беш убак намазды дайыма окуй баштадыңыз?',sth:'Беш убакты үзбөй окуй баштаган жашыңыз.',never:g=>'Азырынча дайыма окуй элекмин',per:'Этек кириңиз ай сайын канча күнгө созулат?',perh:'Бул күндөрдүн намазы каза болуп эсептелбейт, ошондуктан аларды жалпы сандан алып салабыз.',gap:'Ошондон кийин канча күндүк намазды калтырдыңыз?',gaph:'Болжолдуу жазыңыз: бир ай болсо 30, бир жыл болсо 365. Жок болсо, 0 жазыңыз.',gaphF:'Болжолдуу жазыңыз: бир ай болсо 30, бир жыл болсо 365. Этек кир күндөрүн кошпоңуз. Жок болсо, 0 жазыңыз.',paid:g=>'Буга чейин канча күндүк каза намаз окудуңуз?',paidd:'Бул колдонмодо мурда белгиленген намаздарды кошпоңуз.',p0:'Окуган жокмун',res:'Сиздин каза намазыңыз',resn:n=>`болжол менен ${n} намаз`,part:(a,b,c,d)=>[`Парз болгон, бирок окулбаган: ${a} күн`,b&&`Этек кир күндөрү: −${b} күн`,c&&`Кийин калтырылганы: ${c} күн`,d&&`Окулган каза: −${d} күн`].filter(Boolean).join(' · '),each:n=>`Ар бир намаздан ${n}ден`,wit:'Витрди да эсептөө',resh:'Ар бир намаздын санын кийин «Санын өзгөртүү» бөлүмүнөн оңдосоңуз болот. Төрөттөн кийинки күндөрдүн намазы да каза болбойт, аларды өзүңүз кемитиңиз.',reshM:'Ар бир намаздын санын кийин «Санын өзгөртүү» бөлүмүнөн оңдосоңуз болот.',zero:'Эсеп боюнча каза намазыңыз жок. Маалымат туура эмес болсо, артка кайтыңыз.',fiq:'Эсеп болжолдуу, ханафий мазхабы боюнча. Так өкүмдү муфтияттан же ишенимдүү аалымдан сураңыз.'},iB:'Башкы экранга чыгаруу',iT:'Башкы экранга чыгарып алыңыз',iP:'Колдонмо телефонуңузда өзүнчө сүрөтчө болуп турат, бир басуу менен ачылат.',iX:'Жабуу',iL:'Кийинчерээк',iG:'Азыр орнотуу',iO:'Түшүндүм',
 iA:'Бул колдонмонун ичиндеги браузерден чыгарууга болбойт. Адегенде баракты Safari же Chrome аркылуу ачыңыз: ••• менюсунан «Open in browser» / «Открыть в браузере» дегенди басыңыз.',
 iI:['Safari’де <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg> «Бөлүшүү» баскычын басыңыз. Ал көрүнбөсө, адегенде ••• басыңыз.','Тизмени ылдый жылдырып, «На экран „Домой“» (Add to Home Screen) дегенди тандаңыз.','«Добавить» (Add) дегенди басыңыз. Даяр!'],
 iD:['Chrome’до оң жактагы <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> менюну басыңыз.','«Добавить на главный экран» же «Установить приложение» (Add to Home screen / Install app) дегенди тандаңыз.','«Установить» же «Добавить» дегенди басыңыз. Даяр!'],recalc:'Кайра эсептөө',acc:'Аккаунт',out:'Чыгуу',del:'Маалыматымды өчүрүү',sure:'Аккаунт жана бардык жазуулар биротоло өчүрүлөт. Ишенимдүүсүзбү?',delY:'Ооба, өчүрүү',delN:'Жок',relog:'Чыгып, кайра кирип, анан дагы бир жолу аракет кылыңыз.',intro:'Канча каза орозоңуз бар? Чогуу эсептейли',wait:'Жүктөлүүдө…',up:'Катталуу',inn:'Кирүү',goog:'Google менен улантуу',or:'же email менен',pass:'Сырсөз (кеминде 6 белги)',have:'Аккаунтум бар, кирем',nw:'Жаңы аккаунт ачам',forgot:'Сырсөздү унуттум',sent:'Эгер бул email катталган болсо, ага кат жөнөтүлдү.',needMail:'Алгач email жазыңыз.',prev0:'Бул алдын ала көрүү: кирүү Firebase туташкандан кийин иштейт.',skip:'Катталбай көрүү',
 e:{used:'Бул email мурда катталган. «Аккаунтум бар» дегенди басыңыз.',cred:'Email же сырсөз туура эмес.',weak:'Сырсөз өтө кыска.',net:'Интернет байланышын текшериңиз.',pop:'Google терезеси ачылган жок же жабылып калды.',x:'Болбой калды, кайра аракет кылыңыз.'},
 who:'Өзүңүз жөнүндө',m:'Эркек',f:'Аял',dob:'Туулган күнүңүз',oblM:'Орозо сизге канча жаштан парз болду?',oblMh:'12 жаш коюлду. Балагатка кийинчерээк жетсеңиз, өзгөртүңүз. Белгилери болбосо, эң кеч дегенде 15 ай жылы (болжол менен 14,5 жаш).',oblF:'Биринчи этек кириңиз канча жашта келди?',oblFh:'Орозо ошол убактан тартып парз болот. Так эсиңизде болбосо, болжолдуу жазыңыз.',age:'Жаш',st:g=>'Канча жаштан баштап орозо кармай баштадыңыз?',sth:'Рамазанды дайыма кармай баштаган жашыңыз.',never:g=>'Азырынча дайыма кармай элекмин',mis:g=>'Ошондон кийин кармабай калган Рамазандар болдубу?',misM:'Ай бою кармабаган жылдарды басыңыз (оору, сапар ж.б.). Андай жыл болбосо, улантыңыз.',misF:'Ай бою кармабаган жылдарды басыңыз (кош бойлуулук, эмизүү, оору ж.б.). Андай жыл болбосо, улантыңыз.',per:'Этек кириңиз адатта канча күнгө созулат?',perh:'Рамазанда ошол күндөр кармалбайт, кийин казасы кармалат. Ар бир Рамазанга бир жолу деп эсептейбиз.',dn:'Күн',paid:g=>'Буга чейин канча күн каза кармадыңыз?',paidh:'Болжолдуу санын жазыңыз.',paidd:'Бул колдонмодо мурда белгиленген күндөрдү кошпоңуз.',p0:'Кармаган жокмун',pP:n=>`Этек кирдин баарын (${n})`,res:'Сиздин каза орозоңуз',resn:n=>`болжол менен ${n} күн`,part:(a,b,c)=>[a&&`Ай бою кармалбаганы: ${a} күн`,b&&`Этек кир күндөрү: ${b} күн`,c&&`Кармалган каза: −${c} күн`].filter(Boolean).join(' · '),resh:'Айрым күндөрдү гана кармабай калсаңыз (оору, сапар), ошол жылды + менен толуктаңыз.',zero:'Эсеп боюнча каза орозоңуз жок. Маалымат туура эмес болсо, артка кайтыңыз.',fiq:'Эсеп болжолдуу. Атайылап бузулган орозо үчүн каффарат да керек болушу мүмкүн. Так өкүмдү муфтияттан же ишенимдүү аалымдан сураңыз.',go:'Сактоо жана баштоо',nx:'Улантуу',bk:'Артка',man:'Санын билем, өзүм жазам',cancel:'Жокко чыгаруу',priv:'Туулган күнүңүз жана жоопторуңуз сакталбайт, эсептин жыйынтыгы гана сакталат.',eSex:'Эркек же аял экениңизди тандаңыз.',eDob:'Туулган күндү туура жазыңыз.',eAge:'Жашты туура жазыңыз.',eDay:'1ден 15ке чейин сан жазыңыз.',eNum:'0 же андан чоң сан жазыңыз.',name:'Каза орозо',left:()=>'каза орозо калды',none:'Бардык каза орозолор кармалды',start:'Канча күн каза экенин төмөндө жазыңыз',done:(d,t)=>`${t} күндүн ${d} күнү кармалды`,today:'Бүгүн орозо кармадым',ok:'Бүгүн белгиленди ✓',undo:'Артка кайтаруу',years:'Рамазан жылдары',empty:'Азырынча жазуу жок. Биринчи жылды кошуңуз.',year:'Жыл',days:'Каза күндөр',add:'Кошуу',goal:'Максат',until:'Бүтүрүү күнү',pace:n=>`Жумасына ${n} күн`,paceN:(r,a)=>`${r} күн орозо, ага ылайыктуу ${a} күн бар.`,def:'Кийинки Рамазандан мурунку күн коюлду (болжолдуу).',over:'Бул күнгө чейин убакыт жетпейт',past:'Келечектеги күндү тандаңыз',noGoal:'Күндү тандаңыз',hint:'Өткөн күндү белгилөө же алып салуу үчүн басыңыз.',special:'Рамазан жана айт күндөрү: каза орозо кармалбайт. Даталар болжолдуу, жергиликтүү календарды караңыз.',warn:'Эскертүү: бул күн болжол менен Рамазанга же айтка туура келет.',backup:'Маалыматты сактап коюу',backN:'Кодду көчүрүп, башка түзмөккө киргизсеңиз болот.',code:'Код',copy:'Көчүрүү',load:'Коддон калыбына келтирүү',copied:'Көчүрүлдү',manual:'Кодду тандап, өзүңүз көчүрүңүз',bad:'Код туура эмес',loaded:'Калыбына келтирилди',wd:['Дш','Шш','Шр','Бш','Жм','Иш','Жш'],less:'Бир күн азайтуу',more:'Бир күн кошуу',prev:'Мурунку ай',next:'Кийинки ай'},
-ru:{iB:'Вывести на главный экран',iT:'Выведите приложение на главный экран',iP:'Оно появится на телефоне отдельным значком и будет открываться одним нажатием.',iX:'Закрыть',iL:'Позже',iG:'Установить сейчас',iO:'Понятно',
+ru:{tF:'Посты',tN:'Намазы',zName:'Пропущенные намазы',zP:['Фаджр','Зухр','Аср','Магриб','Иша','Витр'],zLeft:n=>pl(n,'намаз остался','намаза осталось','намазов осталось'),zNone:'Все намазы восполнены',zStart:'Посчитаем, сколько намазов пропущено',zDone:(d,t)=>`Восполнено ${d} из ${t}`,zDay:'Отметить намазы за день',zToday:n=>`Сегодня восполнено намазов: ${n}`,zF:n=>`${n} ракаата фарда`,zW:'3 ракаата, ваджиб',zNew:'Пропущенные намазы',zNewP:'Ответьте на несколько вопросов, и мы примерно посчитаем, сколько намазов нужно восполнить.',zCalc:'Рассчитать',zMan:'Или укажите сами, за сколько дней пропущены намазы',zSave:'Сохранить',zList:'Осталось восполнить',zListP:'Восполнили намаз — нажмите + рядом с ним. Кнопка − убирает сегодняшнюю отметку.',zTimes:'Восполнять можно в любое время, кроме восхода, зенита и заката солнца. Сунна-намазы не восполняются.',zGoal:'За сколько дней вы восполняете намазы каждый день?',zGd:n=>`${n} ${pl(n,'намаз','намаза','намазов')} в день`,zEnd:(m,y)=>`${m} ${y}`,zEst:'Примерно тогда вы закончите, если восполнять в таком темпе.',zWeek:'Последние 7 дней',zEdit:'Изменить количество',zEditP:'Укажите, сколько всего пропущено каждого намаза.',zMinus:'Убрать отметку',zPlus:'Восполнен',zMinG:'Уменьшить',zMaxG:'Увеличить',
+nz:{intro:'Сколько намазов вы пропустили? Посчитаем вместе',oblM:'Со скольки лет намаз стал для вас обязательным?',oblFh:'С этого времени намаз становится обязательным. Если точно не помните, укажите примерно.',st:g=>'Со скольки лет вы постоянно читаете пять намазов?',sth:'Возраст, с которого вы стали читать все пять намазов без пропусков.',never:g=>'Пока не читаю постоянно',per:'Сколько дней обычно длятся месячные?',perh:'Намазы за эти дни не восполняют, поэтому мы вычтем их из общего числа.',gap:'За сколько дней вы пропустили намазы после этого?',gaph:'Укажите примерно: месяц — 30, год — 365. Если пропусков не было, введите 0.',gaphF:'Укажите примерно: месяц — 30, год — 365. Дни месячных не считайте. Если пропусков не было, введите 0.',paid:g=>'За сколько дней вы уже восполнили намазы?',paidd:'Не считайте намазы, уже отмеченные в этом приложении.',p0:'Ещё нисколько',res:'Ваши пропущенные намазы',resn:n=>`примерно ${n} ${pl(+String(n).replace(/\D/g,''),'намаз','намаза','намазов')}`,part:(a,b,c,d)=>[`Дней без намаза с начала обязанности: ${a}`,b&&`дни месячных: −${b}`,c&&`пропущено позже: ${c}`,d&&`уже восполнено: −${d}`].filter(Boolean).join(' · '),each:n=>`По ${n} каждого намаза`,wit:'Считать и витр',resh:'Число каждого намаза можно потом поправить в разделе «Изменить количество». Намазы за дни послеродового кровотечения тоже не восполняют, вычтите их сами.',reshM:'Число каждого намаза можно потом поправить в разделе «Изменить количество».',zero:'По расчёту пропущенных намазов нет. Если что-то указано неверно, вернитесь назад.',fiq:'Расчёт примерный, по ханафитскому мазхабу. Точное решение уточните в муфтияте или у знающего учёного.'},iB:'Вывести на главный экран',iT:'Выведите приложение на главный экран',iP:'Оно появится на телефоне отдельным значком и будет открываться одним нажатием.',iX:'Закрыть',iL:'Позже',iG:'Установить сейчас',iO:'Понятно',
 iA:'Из встроенного браузера этого приложения так сделать нельзя. Сначала откройте страницу в Safari или Chrome: меню ••• → «Открыть в браузере».',
 iI:['В Safari нажмите <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.500M7 10H5v11h14V10h-2"/></svg> «Поделиться». Если кнопки не видно, сначала нажмите •••.','Прокрутите список вниз и выберите «На экран „Домой“».','Нажмите «Добавить». Готово!'],
 iD:['В Chrome нажмите меню <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg> справа вверху.','Выберите «Добавить на главный экран» или «Установить приложение».','Нажмите «Установить» или «Добавить». Готово!'],recalc:'Рассчитать заново',acc:'Аккаунт',out:'Выйти',del:'Удалить мои данные',sure:'Аккаунт и все записи будут удалены навсегда. Вы уверены?',delY:'Да, удалить',delN:'Нет',relog:'Выйдите, войдите снова и повторите попытку.',intro:'Сколько постов Рамадана вы пропустили? Посчитаем вместе',wait:'Загрузка…',up:'Регистрация',inn:'Вход',goog:'Продолжить с Google',or:'или по email',pass:'Пароль (не менее 6 символов)',have:'У меня есть аккаунт',nw:'Создать новый аккаунт',forgot:'Забыли пароль?',sent:'Если этот email зарегистрирован, на него отправлено письмо.',needMail:'Сначала введите email.',prev0:'Это предпросмотр: вход заработает после подключения Firebase.',skip:'Посмотреть без регистрации',
@@ -160,11 +178,17 @@ function clean(o){
   if(!o||!Array.isArray(o.years)||!Array.isArray(o.days))return null;
   const ys=new Map;for(const v of o.years){const y=Math.trunc(+v?.y),n=Math.trunc(+v?.n);if(y>=1950&&y<=2100&&n>=1&&n<=60)ys.set(y,n)}
   const ds=s=>typeof s=='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(day(s))==s;
-  return{lang:o.lang=='ru'?'ru':'ky',years:[...ys].map(([y,n])=>({y,n})).sort((a,b)=>a.y-b.y),days:[...new Set(o.days.filter(ds))].sort(),target:ds(o.target)?o.target:'',auto:!!o.auto,pre:Math.max(0,Math.trunc(+o.pre)||0),ob:!!o.ob}}
+  return{lang:o.lang=='ru'?'ru':'ky',years:[...ys].map(([y,n])=>({y,n})).sort((a,b)=>a.y-b.y),days:[...new Set(o.days.filter(ds))].sort(),target:ds(o.target)?o.target:'',auto:!!o.auto,pre:Math.max(0,Math.trunc(+o.pre)||0),ob:!!o.ob,nz:cleanN(o.nz,ds)}}
+// missed prayers: o = owed in all, p = made up before using the app, h = made up per day, g = days' worth per day
+function cleanN(z,ds){
+  if(!z||!Array.isArray(z.o))return null;
+  const six=(a,m)=>Array.from({length:6},(_,i)=>Math.min(m,Math.max(0,Math.trunc(+a?.[i])||0))),h={};
+  for(const k in z.h||{})if(ds(k)&&Array.isArray(z.h[k])){const v=six(z.h[k],999);if(v.some(Boolean))h[k]=v}
+  return{o:six(z.o,99999),p:six(z.p,99999),h,g:Math.min(20,Math.max(1,Math.trunc(+z.g)||1))}}
 let S;try{S=clean(JSON.parse(localStorage.getItem(K)))}catch{}
-S=S||{lang:'ky',years:[],days:[],target:'',auto:true,pre:0,ob:false};
-const blank=()=>({lang:S.lang,years:[],days:[],target:'',auto:true,pre:0,ob:false});
-let lit=-1;
+S=S||{lang:'ky',years:[],days:[],target:'',auto:true,pre:0,ob:false,nz:null};
+const blank=()=>({lang:S.lang,years:[],days:[],target:'',auto:true,pre:0,ob:false,nz:null});
+let lit=-1,litN=-1,tab='f';try{if(localStorage.getItem('qaza-tab')=='n')tab='n'}catch{}
 let hist=[],note='',view=new Date();view=new Date(view.getFullYear(),view.getMonth(),1);
 const total=()=>S.years.reduce((a,v)=>a+v.n,0),rest=()=>Math.max(0,total()-S.pre-S.days.length);
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}push()};
@@ -197,12 +221,51 @@ function draw(){
   for(let x=view;x.getMonth()==view.getMonth();x=plus(x,1)){const s=iso(x),o=S.days.includes(s);
     h+=`<button data-s="${s}" class="${o?'on ':''}${s==now?'now ':''}${special(x)?'sp':''}" aria-pressed="${o}" ${s>now||!o&&!r?'disabled':''}>${x.getDate()}</button>`}
   $('cal').innerHTML=h;
+  drawN(t,now);
   $('code').value=JSON.stringify(S);
   route();if($('on').hidden!=!$('on').innerHTML)show();
 }
+// ---------- missed prayers ----------
+const RK=[2,4,4,3,4,3],sumA=a=>a.reduce((x,y)=>x+y,0),fmt=n=>n.toLocaleString('ru-RU');
+const madeN=()=>{const m=[...S.nz.p];for(const k in S.nz.h)S.nz.h[k].forEach((n,i)=>m[i]+=n);return m};
+const restN=()=>{const m=madeN();return S.nz.o.map((n,i)=>Math.max(0,n-m[i]))};
+const star='<path d="M12 2.8 14.8 8.8 21.4 9.6 16.5 14.1 17.9 20.7 12 17.3 6.1 20.7 7.5 14.1 2.6 9.6 9.2 8.8Z"/>';
+function drawN(t,now){
+  const n=tab=='n',z=S.nz;
+  document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!=tab);
+  document.querySelectorAll('[data-tb]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.tb==tab));
+  $('nNew').hidden=!n||!!z;for(const i of['nList','nGoal','nWeek','nEdit'])$(i).hidden=!n||!z;
+  $('left').style.fontSize='';
+  if(!n)return;
+  document.querySelector('h1').textContent=document.title=t.zName;$('undoN').disabled=!hist.length;$('undoN').style.visibility=hist.length?'':'hidden';
+  $('nDay').parentElement.hidden=!z;
+  if(!z){$('left').textContent='';$('leftL').textContent=t.zStart;$('done').hidden=true;$('stars').innerHTML='';$('nMsg').textContent='';return}
+  const rs=restN(),tot=sumA(z.o),r=sumA(rs),K=z.o.filter(Boolean).length,td=z.h[now]||[0,0,0,0,0,0],c=sumA(td);
+  $('left').textContent=fmt(r);$('left').style.fontSize=r>9999?'84px':r>999?'104px':'';
+  $('leftL').textContent=!tot?t.zStart:r?t.zLeft(r):t.zNone;
+  $('done').hidden=!tot;$('done').textContent=t.zDone(fmt(tot-r),fmt(tot));
+  const N=Math.min(60,Math.max(K*z.g,c)),L=Math.min(N,c); // tonight's stars: one per prayer made up today
+  $('stars').style.setProperty('--s',(N>30?21:28)+'px');
+  $('stars').innerHTML=Array.from({length:N},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<L?'lit':''}${litN>=0&&i>=litN&&i<L?' new':''}" style="transform:translateY(${(i*37%11)-5}px) rotate(${(i*53%36)-18}deg)">${star}</svg>`).join('');litN=L;
+  $('nDay').disabled=!r;$('nDay').textContent=r||!tot?t.zDay:t.zNone;$('nMsg').textContent=c?t.zToday(c):'';
+  $('prs').innerHTML=z.o.map((o,i)=>o?`<div class="pr"><div><b>${t.zP[i]}</b><span class="soft">${i==5?t.zW:t.zF(RK[i])}</span></div><span class="n">${fmt(rs[i])}</span><div class="step"><button data-p="${i}" data-d="-1" aria-label="${t.zP[i]}: ${t.zMinus}" ${td[i]?'':'disabled'}>−</button><button class="plus" data-p="${i}" data-d="1" aria-label="${t.zP[i]}: ${t.zPlus}" ${rs[i]?'':'disabled'}>+</button></div></div>`:'').join('');
+  $('gN').textContent=z.g;$('gD').textContent=t.zGd(K*z.g);$('gM').disabled=z.g<=1;$('gP').disabled=z.g>=20;$('gM').ariaLabel=t.zMinG;$('gP').ariaLabel=t.zMaxG;
+  const e=plus(new Date(),Math.max(0,Math.ceil(Math.max(...rs)/z.g)-1));$('gE').textContent=r?t.zEnd(M[e.getMonth()],e.getFullYear()):t.zNone;
+  const ds=Array.from({length:7},(_,i)=>plus(new Date(),i-6));
+  $('wk').innerHTML=ds.map(d=>`<span>${t.wd[(d.getDay()+6)%7]}</span>`).join('')+ds.map(d=>{const v=sumA(z.h[iso(d)]||[]);return`<b class="${v?'on':''}">${v}</b>`}).join('');
+  if(!$('nOwed').contains(document.activeElement))$('nOwed').innerHTML=z.o.map((o,i)=>`<label>${t.zP[i]}<input id="ow${i}" type="number" inputmode="numeric" min="0" max="99999" value="${o}" required></label>`).join('')+`<button class="pri" style="grid-column:1/-1">${t.zSave}</button>`;
+}
+const mark=(f)=>change(()=>{const k=iso(new Date()),h=S.nz.h[k]||(S.nz.h[k]=[0,0,0,0,0,0]);f(h);if(!h.some(Boolean))delete S.nz.h[k]});
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tb]');if(!b||b.dataset.tb==tab)return;tab=b.dataset.tb;litN=lit=-1;try{localStorage.setItem('qaza-tab',tab)}catch{}draw()};
+$('nDay').onclick=()=>{const rs=restN();mark(h=>rs.forEach((x,i)=>{if(x)h[i]++}))};
+$('prs').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;const{p,d}=b.dataset;mark(h=>h[p]=Math.max(0,h[p]+ +d));$('prs').querySelector(`[data-p="${p}"][data-d="${d}"]`)?.focus()};
+$('nGoal').onclick=e=>{const g=+e.target.dataset.g;if(g)change(()=>S.nz.g=Math.min(20,Math.max(1,S.nz.g+g)))};
+$('nMan').onsubmit=e=>{e.preventDefault();const n=+$('nN').value;$('nN').value='';change(()=>S.nz={o:Array(6).fill(n),p:Array(6).fill(0),h:{},g:1})};
+$('nOwed').onsubmit=e=>{e.preventDefault();const v=S.nz.o.map((_,i)=>Math.trunc(+$('ow'+i).value)||0);document.activeElement.blur();change(()=>S.nz.o=v)};
+$('nCalc').onclick=$('nRe').onclick=()=>{A={...newA(),k:'n',...seen};err='';draw();show();scrollTo(0,0)};
 for(const l of['ky','ru'])$(l).onclick=()=>{S.lang=l;save();draw();if(!$('on').hidden)show()};
 $('today').onclick=()=>{const s=iso(new Date());if(!S.days.includes(s))toggle(s)};
-$('undo').onclick=()=>{if(!hist.length)return;const l=S.lang;S=JSON.parse(hist.pop());S.lang=l;note='';save();draw()};
+$('undo').onclick=$('undoN').onclick=()=>{if(!hist.length)return;const l=S.lang;S=JSON.parse(hist.pop());S.lang=l;note='';save();draw()};
 $('cal').onclick=e=>{const s=e.target.dataset.s;if(s){toggle(s);$('cal').querySelector(`[data-s="${s}"]`)?.focus()}};
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
 $('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
@@ -210,7 +273,7 @@ $('ys').onclick=e=>{const{y,d}=e.target.dataset;if(!y)return;const v=S.years.fin
 $('add').onsubmit=e=>{e.preventDefault();const y=+$('y').value,n=+$('n').value;change(()=>{S.years=S.years.filter(x=>x.y!=y);S.years.push({y,n});S.years.sort((a,b)=>a.y-b.y)});$('n').value='';$('y').value=y-1};
 $('target').onchange=e=>{const v=e.target.value;change(()=>{S.target=v;S.auto=!v})};
 $('copy').onclick=async()=>{const t=T[S.lang];try{await navigator.clipboard.writeText($('code').value);$('bmsg').textContent=t.copied}catch{$('code').select();$('bmsg').textContent=t.manual}};
-$('load').onclick=()=>{let o;try{o=clean(JSON.parse($('code').value))}catch{}if(o)change(()=>S=o);$('bmsg').textContent=T[S.lang][o?'loaded':'bad']};
+$('load').onclick=()=>{let o;try{o=clean(JSON.parse($('code').value))}catch{}if(o)change(()=>{if(!o.nz)o.nz=S.nz;S=o});$('bmsg').textContent=T[S.lang][o?'loaded':'bad']};
 {let y=new Date().getFullYear();const[m]=hij(new Date());if(m&&m<9&&new Date().getMonth()<9)y--;$('y').value=y}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('code').matches(':focus'))draw()});
 // ---------- sign-in and sync ----------
@@ -224,7 +287,7 @@ async function boot(){
     const app=a.initializeApp(FB);F={b,d,auth:b.getAuth(app),db:d.getFirestore(app)}}
   catch{ready=true;err=T[S.lang].e.net;show();return}
   F.b.onAuthStateChanged(F.auth,user=>{
-    stop?.();stop=null;synced=false;A=null;hist=[];clearTimeout(tm);U=user;
+    stop?.();stop=null;synced=false;A=null;hist=[];clearTimeout(tm);U=user;seen={};
     if(!U){ready=true;draw();show();return}
     ready=false;show();
     if(own()&&own()!=U.uid)S=blank(); // someone else's data on a shared device
@@ -233,7 +296,8 @@ async function boot(){
       const c=q.exists()?clean(q.data()):null;
       if(!c&&q.metadata.fromCache)return;
       const first=!synced;synced=true;ready=true;own(U.uid);
-      if(c){S=c;try{localStorage.setItem(K,JSON.stringify(S))}catch{}}else if(first)save();
+      if(c){if(!first&&q.data().nz===undefined&&S.nz){c.nz=S.nz}S=c; // a page still open on an older version doesn't know about prayers
+try{localStorage.setItem(K,JSON.stringify(S))}catch{}}else if(first)save();
       draw();if(first)show();
     },()=>{ready=true;err=T[S.lang].e.x;draw();show()});
   });
@@ -246,11 +310,11 @@ $('delY').onclick=async()=>{const u=U,keep=S;clearTimeout(tm);
     stop?.();stop=null;synced=false;await F.d.deleteDoc(mine());await F.b.deleteUser(u);S=blank();try{localStorage.removeItem(K)}catch{}own('');$('sure').hidden=true;draw()}
   catch{S=keep;$('amsg').textContent=T[S.lang].relog}};
 // ---------- first-run questions ----------
-let A=null,err='';
+let A=null,err='',seen={}; // seen: answers shared by both calculators, kept only while the page is open
 const need=()=>!S.ob&&!S.years.length;
 const place=()=>!ready?'wait':FB&&!U||!FB&&!pass&&need()?'login':A||need()?'ask':'app';
-function route(){const p=place(),q=p!='app';$('on').hidden=!q;$('app').hidden=q;$('hero').hidden=q;$('intro').hidden=!q;$('intro').textContent=T[S.lang].intro;$('acc').hidden=!U;$('mail').textContent=U?.email||''}
-const newA=()=>({i:0,sex:'',dob:'',obl:'',start:'',never:false,mis:[],per:'',paid:'',res:null});
+function route(){const p=place(),q=p!='app';$('on').hidden=!q;$('app').hidden=q;$('hero').hidden=q;$('intro').hidden=!q;$('tabs').hidden=q;$('intro').textContent=A?.k=='n'?T[S.lang].nz.intro:T[S.lang].intro;if(q)document.querySelector('h1').textContent=A?.k=='n'?T[S.lang].zName:T[S.lang].name;$('acc').hidden=!U;$('mail').textContent=U?.email||''}
+const newA=()=>({i:0,sex:'',dob:'',obl:'',start:'',never:false,mis:[],per:'',paid:'',gap:'',wit:true,res:null});
 const at=n=>{const[y,m,d]=A.dob.split('-').map(Number);return new Date(y+n,m-1,d)};
 function rams(from){ // completed Ramadans that began on or after a date
   const out=[],now=plus(new Date(),0);let d=from;
@@ -260,10 +324,13 @@ const all=()=>rams(at(+A.obl)),kept=()=>A.never?[]:all().filter(x=>x.d>=at(+A.st
 function calc(){const k=new Set(kept().filter(x=>!A.mis.includes(x.k)).map(x=>x.k)),by=new Map;let full=0,per=0;
   for(const x of all()){const c=k.has(x.k)?(A.sex=='f'?Math.min(+A.per,x.n):0):x.n;k.has(x.k)?per+=c:full+=c;by.set(x.y,(by.get(x.y)||0)+c)}
   return{full,per,rows:[...by].map(([y,n])=>({y,n}))}}
-const steps=()=>{const l=['who','obl','start'];if(A.dob&&A.obl!==''&&(A.never||A.start!=='')){const k=kept();if(k.length)l.push('mis');if(A.sex=='f'&&k.some(x=>!A.mis.includes(x.k)))l.push('per')}return[...l,'paid','res']};
+// prayers owed, in days: from the age of obligation to regular prayer, less menstruation, plus later gaps
+function calcN(){const now=plus(new Date(),0),a=at(+A.obl),b=A.never?now:at(+A.start),base=Math.max(0,Math.round((Math.min(b,now)-a)/864e5)),per=A.sex=='f'?Math.round(base*+A.per/30):0,gap=A.never?0:+A.gap||0,all=base-per+gap;
+  return{base,per,gap,all,paid:Math.min(+A.paid||0,all)}}
+const steps=()=>{if(A.k=='n')return['who','obl','start',...(A.sex=='f'?['per']:[]),...(A.never?[]:['gap']),'paid','res'];const l=['who','obl','start'];if(A.dob&&A.obl!==''&&(A.never||A.start!=='')){const k=kept();if(k.length)l.push('mis');if(A.sex=='f'&&k.some(x=>!A.mis.includes(x.k)))l.push('per')}return[...l,'paid','res']};
 const sum=()=>A.res.rows.reduce((a,v)=>a+v.n,0),owed=()=>Math.max(0,sum()-(+A.paid||0));
 function show(){
-  route();const t=T[S.lang],p=place(),h=x=>`<h2 tabindex="-1">${x}</h2>`,e=()=>`<p class="err" role="alert">${err}</p>`,on=$('on');
+  route();const t=A?.k=='n'?{...T[S.lang],...T[S.lang].nz}:T[S.lang],p=place(),h=x=>`<h2 tabindex="-1">${x}</h2>`,e=()=>`<p class="err" role="alert">${err}</p>`,on=$('on');
   if(p=='app'){on.innerHTML='';return}
   if(p=='wait'){on.innerHTML=`<p style="text-align:center">${t.wait}</p>`;return}
   if(p=='login'){const up=mode=='up';
@@ -275,9 +342,12 @@ function show(){
   if(q=='start')b=h(t.st(A.sex))+(A.never?'':num('start',t.age,3,99))+`<button type="button" class="wide" data-a="never" aria-pressed="${A.never}">${t.never(A.sex)}</button>`+hint(t.sth);
   if(q=='mis')b=h(t.mis(A.sex))+hint(A.sex=='f'?t.misF:t.misM)+`<div class="chips">${kept().map(x=>`<button type="button" data-a="mis" data-v="${x.k}" aria-pressed="${A.mis.includes(x.k)}">${x.y}</button>`).join('')}</div>`;
   if(q=='per')b=h(t.per)+num('per',t.dn,1,15)+hint(t.perh);
-  if(q=='paid'){const c=calc();b=h(t.paid(A.sex))+num('paid',t.dn,0,9999)+`<div class="opt"><button type="button" data-a="paid" data-v="0" aria-pressed="${A.paid==='0'}">${t.p0}</button>${c.per?`<button type="button" data-a="paid" data-v="${c.per}" aria-pressed="${A.paid===String(c.per)}">${t.pP(c.per)}</button>`:''}</div>`+hint(S.days.length?t.paidd:t.paidh)}
-  if(q=='res')b=h(t.res)+`<p class="big">${t.resn(owed())}</p>`+hint(sum()?t.part(A.res.full,A.res.per,Math.min(+A.paid,sum())):t.zero)+`<div class="rows">${A.res.rows.map((v,i)=>`<div class="yr"><b>${v.y}</b><span>${v.n}</span><div class="step"><button type="button" data-a="adj" data-v="${i}" data-d="-1" aria-label="${v.y}: ${t.less}">−</button><button type="button" data-a="adj" data-v="${i}" data-d="1" aria-label="${v.y}: ${t.more}">+</button></div></div>`).join('')}</div>`+hint(t.resh)+hint(t.fiq);
-  on.innerHTML=`<form class="in2" data-f="ask" novalidate><p class="soft">${A.i+1} / ${l.length}</p>${b}${e()}<div class="foot">${A.i?`<button type="button" class="sec" data-a="back">${t.bk}</button>`:''}<button class="pri">${q=='res'?t.go:t.nx}</button></div>${A.i?'':`<button type="button" class="txt" data-a="man">${S.ob||S.years.length?t.cancel:t.man}</button>`}</form>`;
+  if(q=='gap')b=h(t.gap)+num('gap',t.dn,0,36500)+hint(A.sex=='f'?t.gaphF:t.gaph);
+  if(A.k=='n'&&q=='paid')b=h(t.paid())+num('paid',t.dn,0,36500)+`<button type="button" class="wide" data-a="paid" data-v="0" aria-pressed="${A.paid==='0'}">${t.p0}</button>`+hint(S.nz&&Object.keys(S.nz.h).length?t.paidd:t.paidh);
+  else if(A.k=='n'&&q=='res'){const c=calcN(),d=c.all-c.paid;b=h(t.res)+`<p class="big">${t.resn(fmt(d*(A.wit?6:5)))}</p>`+(c.all?`<p><b>${t.each(fmt(d))}</b></p>`+hint(t.part(fmt(c.base),c.per&&fmt(c.per),c.gap&&fmt(c.gap),c.paid&&fmt(c.paid))):hint(t.zero))+`<button type="button" class="wide" data-a="wit" aria-pressed="${A.wit}">${A.wit?'✓ ':''}${t.wit}</button>`+hint(A.sex=='f'?t.resh:t.reshM)+hint(t.fiq)}
+  else if(q=='paid'){const c=calc();b=h(t.paid(A.sex))+num('paid',t.dn,0,9999)+`<div class="opt"><button type="button" data-a="paid" data-v="0" aria-pressed="${A.paid==='0'}">${t.p0}</button>${c.per?`<button type="button" data-a="paid" data-v="${c.per}" aria-pressed="${A.paid===String(c.per)}">${t.pP(c.per)}</button>`:''}</div>`+hint(S.days.length?t.paidd:t.paidh)}
+  else if(q=='res')b=h(t.res)+`<p class="big">${t.resn(owed())}</p>`+hint(sum()?t.part(A.res.full,A.res.per,Math.min(+A.paid,sum())):t.zero)+`<div class="rows">${A.res.rows.map((v,i)=>`<div class="yr"><b>${v.y}</b><span>${v.n}</span><div class="step"><button type="button" data-a="adj" data-v="${i}" data-d="-1" aria-label="${v.y}: ${t.less}">−</button><button type="button" data-a="adj" data-v="${i}" data-d="1" aria-label="${v.y}: ${t.more}">+</button></div></div>`).join('')}</div>`+hint(t.resh)+hint(t.fiq);
+  on.innerHTML=`<form class="in2" data-f="ask" novalidate><p class="soft">${A.i+1} / ${l.length}</p>${b}${e()}<div class="foot">${A.i?`<button type="button" class="sec" data-a="back">${t.bk}</button>`:''}<button class="pri">${q=='res'?t.go:t.nx}</button></div>${A.i?'':`<button type="button" class="txt" data-a="man">${A.k=='n'||S.ob||S.years.length?t.cancel:t.man}</button>`}</form>`;
 }
 const move=n=>{err='';A.i+=n;show();$('on').querySelector('h2')?.focus({preventScroll:true});$('on').scrollIntoView({block:'nearest'})};
 const finish=()=>{A=null;err='';hist=[];S.ob=true;save();draw();show();scrollTo(0,0)};
@@ -293,7 +363,8 @@ $('on').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;cons
   if(a=='paid'){A.paid=v;show()}
   if(a=='adj'){const r=A.res.rows[v];r.n=Math.min(60,Math.max(0,r.n+ +d));const y=$('on').querySelector('.rows').scrollTop;show();$('on').querySelector('.rows').scrollTop=y;$('on').querySelector(`[data-a=adj][data-v="${v}"][data-d="${d}"]`).focus({preventScroll:true})}
   if(a=='back')move(-1);
-  if(a=='man'){if(S.ob||S.years.length){A=null;err='';draw();show()}else finish()}
+  if(a=='wit'){A.wit=!A.wit;show()}
+  if(a=='man'){if(A.k=='n'||S.ob||S.years.length){A=null;err='';draw();show()}else finish()}
 };
 $('on').onsubmit=async e=>{e.preventDefault();const t=T[S.lang];
   if(e.target.dataset.f=='login'){const m=$('em').value.trim(),w=$('pw').value;
@@ -304,9 +375,12 @@ $('on').onsubmit=async e=>{e.preventDefault();const t=T[S.lang];
   if(q=='obl'&&!n('obl',8,18))err=t.eAge;
   if(q=='start'&&!A.never&&(!n('start',3,99)||at(+A.start)>new Date()))err=t.eAge;
   if(q=='per'&&!n('per',1,15))err=t.eDay;
-  if(q=='paid'&&!n('paid',0,9999))err=t.eNum;
+  if(q=='paid'&&!n('paid',0,A.k=='n'?36500:9999))err=t.eNum;
+  if(q=='gap'&&!n('gap',0,36500))err=t.eNum;
   if(err){show();return}
-  if(q=='paid'&&!A.res)A.res=calc();
+  if(q=='obl')seen={sex:A.sex,dob:A.dob,obl:A.obl};
+  if(A.k=='n'&&q=='res'){const c=calcN(),w=x=>Array.from({length:6},(_,i)=>i==5&&!A.wit?0:x);S.nz={o:w(c.all),p:w(c.paid),h:S.nz?.h||{},g:S.nz?.g||1};A=null;hist=[];save();draw();show();scrollTo(0,0);return}
+  if(q=='paid'&&A.k!='n'&&!A.res)A.res=calc();
   if(q=='res'){S.years=A.res.rows.filter(v=>v.n>0);S.pre=Math.min(+A.paid,sum());finish();return}
   move(1)};
 $('recalc').onclick=()=>{A=newA();err='';draw();show();scrollTo(0,0)};
